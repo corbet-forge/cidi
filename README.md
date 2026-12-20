@@ -21,3 +21,7 @@ repository, each by git from its main.
 
 CI is declared once, in `.ci/ccid.toml`: formatting, Clippy with warnings denied and the tests of the workspace
 (`cargo test --workspace`; no network, no credentials).
+
+## Licence
+
+LGPL-3.0-only WITH LGPL-3.0-linking-exception (see `LICENSE` and `LICENSES/`).
