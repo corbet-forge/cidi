@@ -315,7 +315,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "cfgj"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#b94a11cad6c08270c1ea889272aa62dfaef7f8a6"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -358,7 +358,7 @@ dependencies = [
 [[package]]
 name = "cfrgf"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#b94a11cad6c08270c1ea889272aa62dfaef7f8a6"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
 dependencies = [
  "cfrgl",
  "cidf",
@@ -372,7 +372,7 @@ dependencies = [
 [[package]]
 name = "cfrgg"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidg?branch=main#02b58e82529bfea3eb9f09e73549b7ada1f0f1e1"
+source = "git+https://git.corbet.ch/corbet-forge/cidg?branch=main#e033beeebb9fb563d3c47a49d76a7cca0c1aa48c"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -408,7 +408,7 @@ dependencies = [
 [[package]]
 name = "cfrgl"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cfrg?branch=main#0bb56cd857570a0d433c3c05ea0f97b67d4e74e6"
+source = "git+https://git.corbet.ch/corbet-forge/cidl?branch=main#77acec75975c4d55760ddfbc6ebe466e60ae5ee9"
 dependencies = [
  "process-wrap",
  "serde_json",
@@ -419,7 +419,7 @@ dependencies = [
 [[package]]
 name = "cfrgp"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidp?branch=main#35889f3711109a99f73f2651021a86108223a598"
+source = "git+https://git.corbet.ch/corbet-forge/cidp?branch=main#f3b9db0153e847ec5787084b669a9de239e885a2"
 dependencies = [
  "cfrgf",
  "cfrgg",
@@ -433,7 +433,7 @@ dependencies = [
 [[package]]
 name = "cghb"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#b94a11cad6c08270c1ea889272aa62dfaef7f8a6"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -447,7 +447,7 @@ dependencies = [
 [[package]]
 name = "cglb"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#b94a11cad6c08270c1ea889272aa62dfaef7f8a6"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -482,7 +482,7 @@ dependencies = [
 [[package]]
 name = "cidf"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#b94a11cad6c08270c1ea889272aa62dfaef7f8a6"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
 dependencies = [
  "getrandom 0.4.3",
  "rustls",
@@ -1067,18 +1067,6 @@ dependencies = [
 
 [[package]]
 name = "getrandom"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
-dependencies = [
- "cfg-if",
- "libc",
- "r-efi 5.3.0",
- "wasip2",
-]
-
-[[package]]
-name = "getrandom"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
@@ -1086,7 +1074,7 @@ dependencies = [
  "cfg-if",
  "js-sys",
  "libc",
- "r-efi 6.0.0",
+ "r-efi",
  "rand_core 0.10.1",
  "wasm-bindgen",
 ]
@@ -2225,12 +2213,6 @@ dependencies = [
 
 [[package]]
 name = "r-efi"
-version = "5.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
-
-[[package]]
-name = "r-efi"
 version = "6.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
@@ -2737,7 +2719,7 @@ version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c1c97747dbf44bb1ca44a561ece23508e99cb592e862f22222dcf42f51d1e451"
 dependencies = [
- "heck 0.5.0",
+ "heck 0.4.1",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -2890,7 +2872,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",

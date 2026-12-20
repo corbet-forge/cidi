@@ -8,10 +8,10 @@ version = "0.5.5"
 license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
 repository = "https://git.corbet.ch/corbet-forge/cidi.git"
 
-# cfrgf and the forge adapters come from cidf, cfrgg from cidg, cfrgp from cidp, cfrgl from cfrg, each on main, so every
+# cfrgf and the forge adapters come from cidf, cfrgg from cidg, cfrgp from cidp, cfrgl from cidl, each on main, so every
 # crate here and every letter crate it uses agree on one source of each (a rev pin would be a second source to cargo).
 [workspace.dependencies]
-cfrgl = { git = "https://git.corbet.ch/corbet-forge/cfrg", branch = "main" }
+cfrgl = { git = "https://git.corbet.ch/corbet-forge/cidl", branch = "main" }
 cfrgf = { git = "https://git.corbet.ch/corbet-forge/cidf", branch = "main" }
 cfrgg = { git = "https://git.corbet.ch/corbet-forge/cidg", branch = "main" }
 cfrgp = { git = "https://git.corbet.ch/corbet-forge/cidp", branch = "main" }
@@ -36,3 +36,8 @@ unused_must_use = "deny"
 dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
+
+# Until cidp takes cfrgl from cidl too: cfrgp (from cidp) still names cfrgl in the cfrg repository; this makes that the
+# cidl copy, so one cfrgl compiles. It goes in the commit after cidp's switch.
+[patch."https://git.corbet.ch/corbet-forge/cfrg"]
+cfrgl = { git = "https://git.corbet.ch/corbet-forge/cidl", branch = "main" }

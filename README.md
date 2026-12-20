@@ -16,7 +16,7 @@ The packages of this letter are crates of one Cargo workspace.
 
 All three moved here from the cfrg repository with their history. They take the forge contract `cfrgf` and the forge
 adapters from the [cidf](https://git.corbet.ch/corbet-forge/cidf) repository, the write gate `cfrgg` from cidg, the
-placement `cfrgp` from cidp and the shared primitives `cfrgl` from the [cfrg](https://git.corbet.ch/corbet-forge/cfrg)
+placement `cfrgp` from cidp and the shared primitives `cfrgl` from the [cidl](https://git.corbet.ch/corbet-forge/cidl)
 repository, each by git from its main.
 
 CI is declared once, in `.ci/ccid.toml`: formatting, Clippy with warnings denied and the tests of the workspace
