@@ -315,7 +315,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "cfgj"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#7914133b63bb02de9b2d45dd29b3c186ac7e21ce"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -358,7 +358,7 @@ dependencies = [
 [[package]]
 name = "cfrgf"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#7914133b63bb02de9b2d45dd29b3c186ac7e21ce"
 dependencies = [
  "cfrgl",
  "cidf",
@@ -419,7 +419,7 @@ dependencies = [
 [[package]]
 name = "cfrgp"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidp?branch=main#f3b9db0153e847ec5787084b669a9de239e885a2"
+source = "git+https://git.corbet.ch/corbet-forge/cidp?branch=main#e90770122a2ac205a34284f7df090844e176c7d7"
 dependencies = [
  "cfrgf",
  "cfrgg",
@@ -433,7 +433,7 @@ dependencies = [
 [[package]]
 name = "cghb"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#7914133b63bb02de9b2d45dd29b3c186ac7e21ce"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -447,7 +447,7 @@ dependencies = [
 [[package]]
 name = "cglb"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#7914133b63bb02de9b2d45dd29b3c186ac7e21ce"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -482,7 +482,7 @@ dependencies = [
 [[package]]
 name = "cidf"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#6abbb5e42375c2ce4b4a118dd88dca524b9797d3"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#7914133b63bb02de9b2d45dd29b3c186ac7e21ce"
 dependencies = [
  "getrandom 0.4.3",
  "rustls",
@@ -2719,7 +2719,7 @@ version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c1c97747dbf44bb1ca44a561ece23508e99cb592e862f22222dcf42f51d1e451"
 dependencies = [
- "heck 0.4.1",
+ "heck 0.5.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",

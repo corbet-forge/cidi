@@ -36,8 +36,3 @@ unused_must_use = "deny"
 dbg_macro = "deny"
 todo = "deny"
 unimplemented = "deny"
-
-# Until cidp takes cfrgl from cidl too: cfrgp (from cidp) still names cfrgl in the cfrg repository; this makes that the
-# cidl copy, so one cfrgl compiles. It goes in the commit after cidp's switch.
-[patch."https://git.corbet.ch/corbet-forge/cfrg"]
-cfrgl = { git = "https://git.corbet.ch/corbet-forge/cidl", branch = "main" }
