@@ -13,9 +13,14 @@ jobs = ["verify"]
 kind = "cargo"
 workspace = true
 
+# Offline test suite for contrib/cfrg-review.
+[checks.cfrg-review]
+kind = "commands"
+commands = [["bash", "contrib/cfrg-review/cfrg-review.test.sh"]]
+
 [jobs.verify]
 scheduler = "forgejo"
 runs_on = "linux"
-checks = ["test"]
+checks = ["test", "cfrg-review"]
 workflow = "ci"
 command = ["ccid:run-declared-checks"]
