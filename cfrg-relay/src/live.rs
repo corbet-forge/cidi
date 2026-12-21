@@ -19,26 +19,29 @@ use cfrgi::relay::{
     model::{Actor, IssueState, ObjectRef, RouterConfig},
     Forges,
 };
-use std::{cell::RefCell, collections::BTreeMap, fs, path::PathBuf, rc::Rc};
+use std::{cell::RefCell, collections::BTreeMap, path::PathBuf, rc::Rc};
 pub use tokio::runtime::Runtime;
 
 /// The fixed credential names (files of the credentials directory).
-pub const FORGEJO_TOKEN: &str = "forgejo-token";
-pub const GITLAB_TOKEN: &str = "gitlab-token";
-pub const GITHUB_APP_ID: &str = "github-app-id";
-pub const GITHUB_APP_KEY: &str = "github-app-key";
+pub const FORGEJO_TOKEN: &str = cidk::leaf::names::FORGEJO_TOKEN;
+pub const GITLAB_TOKEN: &str = cidk::leaf::names::GITLAB_TOKEN;
+pub const GITHUB_APP_ID: &str = cidk::leaf::names::GITHUB_APP_ID;
+pub const GITHUB_APP_KEY: &str = cidk::leaf::names::GITHUB_APP_KEY;
 
 /// The directory used when none is configured: `$CREDENTIALS_DIRECTORY` (a systemd unit), else none.
 pub fn default_credentials_dir() -> Option<PathBuf> {
-    std::env::var_os("CREDENTIALS_DIRECTORY").map(PathBuf::from)
+    cidk::leaf::Directory::from_env()
+        .ok()
+        .map(|dir| dir.as_path().to_path_buf())
 }
 
 /// Reads one credential; `None` for a missing, unreadable or empty one. Never a value in a message.
 pub fn credential(dir: &Option<PathBuf>, name: &str) -> Option<String> {
     let dir = dir.as_ref()?;
-    let text = fs::read_to_string(dir.join(name)).ok()?;
-    let text = text.trim();
-    (!text.is_empty()).then(|| text.to_owned())
+    cidk::leaf::Directory::in_dir(dir)
+        .read(name, cidk::leaf::Mode::Trim)
+        .ok()
+        .map(|secret| secret.expose().to_owned())
 }
 
 fn refused(forge: &str, names: &[&str]) {
@@ -817,5 +820,37 @@ mod tests {
             Err(ForgeError::Rejected(_))
         ));
         assert!(f.get(Forge::Gitlab).is_none() && f.get(Forge::Github).is_none());
+    }
+
+    #[test]
+    fn credential_trims_whitespace_and_newlines() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("tok"), "  tok \r\n").unwrap();
+        assert_eq!(
+            credential(&Some(dir.path().to_path_buf()), "tok").as_deref(),
+            Some("tok")
+        );
+    }
+
+    #[test]
+    fn credential_is_none_for_missing_empty_whitespace_only_subdirectory_and_no_dir() {
+        let dir = tempfile::tempdir().unwrap();
+        let base = Some(dir.path().to_path_buf());
+        assert_eq!(credential(&base, "missing"), None);
+        std::fs::write(dir.path().join("empty"), "").unwrap();
+        assert_eq!(credential(&base, "empty"), None);
+        std::fs::write(dir.path().join("blank"), "  \n\t\r\n").unwrap();
+        assert_eq!(credential(&base, "blank"), None);
+        std::fs::create_dir(dir.path().join("subdir")).unwrap();
+        assert_eq!(credential(&base, "subdir"), None);
+        assert_eq!(credential(&None, "tok"), None);
+    }
+
+    #[test]
+    fn delivered_file_name_constants_equal_the_canonical_names() {
+        assert_eq!(FORGEJO_TOKEN, "forgejo-token");
+        assert_eq!(GITLAB_TOKEN, "gitlab-token");
+        assert_eq!(GITHUB_APP_ID, "github-app-id");
+        assert_eq!(GITHUB_APP_KEY, "github-app-key");
     }
 }

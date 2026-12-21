@@ -334,6 +334,7 @@ dependencies = [
  "cfrgp",
  "cghb",
  "cglb",
+ "cidk",
  "clap",
  "serde_json",
  "tempfile",
@@ -491,6 +492,11 @@ dependencies = [
  "sha2 0.11.3",
  "ureq",
 ]
+
+[[package]]
+name = "cidk"
+version = "0.1.0"
+source = "git+https://git.corbet.ch/corbet-forge/cidk?branch=main#e3a2d9b553a46df28c901d2a14321042f5d0c8fd"
 
 [[package]]
 name = "clap"
