@@ -1,0 +1,15 @@
+schema = 1
+
+# One program, the repository: one version (the workspace's), one tag `v<version>`, forge release only (no external registry).
+[[program]]
+name = "cidi"
+kind = "library"
+version = "Cargo.toml"
+build = ["ccid", "check", "--repo", ".", "--check", "pack"]
+channels = []
+packages = [
+  { registry = "forge", file = "cfrgi-{version}-src.tar.gz" },
+  { registry = "forge", file = "cfrg-relay-{version}-src.tar.gz" },
+  { registry = "forge", file = "cfrgbridge-{version}-src.tar.gz" },
+  { registry = "forge", file = "cfrg-review-{version}.tar.gz" },
+]

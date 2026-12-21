@@ -23,6 +23,8 @@ repository, each by git from its main.
 CI is declared once, in `.ci/ccid.toml`: `verify` runs both the Rust workspace checks (formatting, Clippy with warnings
 denied and `cargo test --workspace`) and `contrib/cfrg-review/cfrg-review.test.sh` (no network, no credentials).
 
+Releases are declared in `.ci/release.toml` and cut on demand as a Forgejo release (`v<version>`, forge release only, no external registry), containing source archives for `cfrgi`, `cfrg-relay` and `cfrgbridge` and the `cfrg-review` script bundle.
+
 ## Licence
 
 LGPL-3.0-only WITH LGPL-3.0-linking-exception (see `LICENSE` and `LICENSES/`).
