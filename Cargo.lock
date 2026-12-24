@@ -97,7 +97,7 @@ dependencies = [
  "nom",
  "num-traits",
  "rusticata-macros",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
  "time",
 ]
 
@@ -284,7 +284,7 @@ dependencies = [
  "semver",
  "serde",
  "serde_json",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -323,7 +323,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "cfgj"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3adf08e119c2fab40aa900cf98d09cdae7ff1181"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#d29b241e1e2f9d75eda37c595b2fad9c9dc0d7e7"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -367,7 +367,7 @@ dependencies = [
 [[package]]
 name = "cfrgf"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3adf08e119c2fab40aa900cf98d09cdae7ff1181"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#d29b241e1e2f9d75eda37c595b2fad9c9dc0d7e7"
 dependencies = [
  "cfrgl",
  "cidf",
@@ -429,7 +429,7 @@ dependencies = [
 [[package]]
 name = "cfrgp"
 version = "0.5.5"
-source = "git+https://git.corbet.ch/corbet-forge/cidp?branch=main#a0dd96905576347c560dbfd84d0e0c9ae6a18101"
+source = "git+https://git.corbet.ch/corbet-forge/cidp?branch=main#3a116f627e3293f410ecdc6b21c06e4fe133ca4a"
 dependencies = [
  "cfrgf",
  "cfrgg",
@@ -443,7 +443,7 @@ dependencies = [
 [[package]]
 name = "cghb"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3adf08e119c2fab40aa900cf98d09cdae7ff1181"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#d29b241e1e2f9d75eda37c595b2fad9c9dc0d7e7"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -457,7 +457,7 @@ dependencies = [
 [[package]]
 name = "cglb"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3adf08e119c2fab40aa900cf98d09cdae7ff1181"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#d29b241e1e2f9d75eda37c595b2fad9c9dc0d7e7"
 dependencies = [
  "cfrgf",
  "cfrgl",
@@ -492,7 +492,7 @@ dependencies = [
 [[package]]
 name = "cidf"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3adf08e119c2fab40aa900cf98d09cdae7ff1181"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#d29b241e1e2f9d75eda37c595b2fad9c9dc0d7e7"
 dependencies = [
  "getrandom 0.4.4",
  "rustls",
@@ -506,7 +506,7 @@ dependencies = [
 [[package]]
 name = "cidk"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidk?branch=main#03590d88457364132ab01b11d3381edf7600ecf6"
+source = "git+https://git.corbet.ch/corbet-forge/cidk?branch=main#b4553fd187339dbaa99cdf05a4fd4e18b70380b6"
 
 [[package]]
 name = "clap"
@@ -634,7 +634,7 @@ dependencies = [
 [[package]]
 name = "cqlt"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidc?branch=main#7e78f5e563b9b640c968d10a80186295fcb8f02d"
+source = "git+https://git.corbet.ch/corbet-forge/cidc?branch=main#913d5b8fb0bf5413b6fe7e55c8ce005c2a18f2a5"
 dependencies = [
  "serde",
  "serde_json",
@@ -937,7 +937,7 @@ dependencies = [
  "serde",
  "serde_json",
  "soft_assert",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
  "time",
  "tokio",
  "url",
@@ -1109,7 +1109,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_urlencoded",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
  "url",
 ]
 
@@ -1598,7 +1598,7 @@ dependencies = [
  "jni-sys",
  "log",
  "simd_cesu8",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
  "windows-link 0.100.0",
 ]
 
@@ -2159,7 +2159,7 @@ dependencies = [
  "rustc-hash",
  "rustls",
  "socket2",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
  "tokio",
  "tracing",
  "web-time",
@@ -2182,7 +2182,7 @@ dependencies = [
  "rustls",
  "rustls-pki-types",
  "slab",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
  "tinyvec",
  "tracing",
  "web-time",
@@ -2679,7 +2679,7 @@ checksum = "0d585997b0ac10be3c5ee635f1bab02d512760d14b7c468801ac8a01d9ae5f1d"
 dependencies = [
  "num-bigint",
  "num-traits",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
  "time",
 ]
 
@@ -2886,11 +2886,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.22"
+version = "2.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b7327c14fbbaded77b23f1429185cf047428534ba6ca9f748e5cc2dcafc32ba"
+checksum = "c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
 dependencies = [
- "thiserror-impl 2.0.22",
+ "thiserror-impl 2.0.24",
 ]
 
 [[package]]
@@ -2906,9 +2906,9 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.22"
+version = "2.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b986a5e7f7af45e778b1dfb9aa98546d812c3bb6b7250d58fefc5014e90b8e7b"
+checksum = "a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3838,7 +3838,7 @@ dependencies = [
  "nom",
  "oid-registry",
  "rusticata-macros",
- "thiserror 2.0.22",
+ "thiserror 2.0.24",
  "time",
 ]
 
