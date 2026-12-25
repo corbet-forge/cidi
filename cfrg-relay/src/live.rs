@@ -23,14 +23,14 @@ use std::{cell::RefCell, collections::BTreeMap, path::PathBuf, rc::Rc};
 pub use tokio::runtime::Runtime;
 
 /// The fixed credential names (files of the credentials directory).
-pub const FORGEJO_TOKEN: &str = cidk::leaf::names::FORGEJO_TOKEN;
-pub const GITLAB_TOKEN: &str = cidk::leaf::names::GITLAB_TOKEN;
-pub const GITHUB_APP_ID: &str = cidk::leaf::names::GITHUB_APP_ID;
-pub const GITHUB_APP_KEY: &str = cidk::leaf::names::GITHUB_APP_KEY;
+pub const FORGEJO_TOKEN: &str = cfrgl::leaf::names::FORGEJO_TOKEN;
+pub const GITLAB_TOKEN: &str = cfrgl::leaf::names::GITLAB_TOKEN;
+pub const GITHUB_APP_ID: &str = cfrgl::leaf::names::GITHUB_APP_ID;
+pub const GITHUB_APP_KEY: &str = cfrgl::leaf::names::GITHUB_APP_KEY;
 
 /// The directory used when none is configured: `$CREDENTIALS_DIRECTORY` (a systemd unit), else none.
 pub fn default_credentials_dir() -> Option<PathBuf> {
-    cidk::leaf::Directory::from_env()
+    cfrgl::leaf::Directory::from_env()
         .ok()
         .map(|dir| dir.as_path().to_path_buf())
 }
@@ -38,8 +38,8 @@ pub fn default_credentials_dir() -> Option<PathBuf> {
 /// Reads one credential; `None` for a missing, unreadable or empty one. Never a value in a message.
 pub fn credential(dir: &Option<PathBuf>, name: &str) -> Option<String> {
     let dir = dir.as_ref()?;
-    cidk::leaf::Directory::in_dir(dir)
-        .read(name, cidk::leaf::Mode::Trim)
+    cfrgl::leaf::Directory::in_dir(dir)
+        .read(name, cfrgl::leaf::Mode::Trim)
         .ok()
         .map(|secret| secret.expose().to_owned())
 }
