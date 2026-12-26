@@ -397,6 +397,7 @@ dependencies = [
 name = "cfrgi"
 version = "0.5.5"
 dependencies = [
+ "base64 0.22.1",
  "cfrgf",
  "cfrgg",
  "cfrgl",

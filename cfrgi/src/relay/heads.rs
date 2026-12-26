@@ -19,6 +19,7 @@
 
 use super::forge::ForgeError;
 use crate::model::Forge;
+use base64::Engine as _;
 use std::{collections::BTreeMap, process::Command};
 
 /// The relay branch of an origin request: `cforge/<origin forge>-<number>`.
@@ -153,6 +154,25 @@ pub trait HeadGit {
 /// `git` on the path, for the throwaway proofs and the locked unit.
 pub struct GitCli;
 
+/// A URL without its `user:password@`, and the header that says the same. An argument of `git` can be read by
+/// every process of the machine; its environment cannot.
+fn split_credential(url: &str) -> (String, Option<String>) {
+    let Some((scheme, rest)) = url.split_once("://") else {
+        return (url.to_owned(), None);
+    };
+    let end = rest.find('/').unwrap_or(rest.len());
+    match rest[..end].rsplit_once('@') {
+        Some((user, host)) if user.contains(':') && matches!(scheme, "https" | "http") => (
+            format!("{scheme}://{host}{}", &rest[end..]),
+            Some(format!(
+                "Authorization: Basic {}",
+                base64::engine::general_purpose::STANDARD.encode(user)
+            )),
+        ),
+        _ => (url.to_owned(), None),
+    }
+}
+
 impl HeadGit for GitCli {
     fn push_head(
         &mut self,
@@ -162,33 +182,65 @@ impl HeadGit for GitCli {
         to_url: &str,
         branch: &str,
     ) -> Result<(), ForgeError> {
-        let dir = tempfile::tempdir().map_err(|e| ForgeError::Unavailable(e.to_string()))?;
-        let git = |args: &[&str]| -> Result<(), ForgeError> {
-            let out = Command::new("git")
-                .arg("-C")
-                .arg(dir.path())
-                .args(args)
-                .env("GIT_TERMINAL_PROMPT", "0")
-                .output()
-                .map_err(|e| ForgeError::Unavailable(e.to_string()))?;
-            if out.status.success() {
-                Ok(())
-            } else {
-                // The text never carries a URL: it may hold a credential.
-                Err(ForgeError::Unavailable(format!(
-                    "git {} failed",
-                    args.first().copied().unwrap_or("")
-                )))
-            }
-        };
-        git(&["init", "-q", "--bare"])?;
-        let fetched = format!("+{reference}:refs/cforge/fetched");
-        git(&["fetch", "-q", "--no-tags", from_url, &fetched])?;
-        // The ref may have moved since the event: the relay pushes exactly the commit it was told about, or nothing.
-        git(&["cat-file", "-e", &format!("{sha}^{{commit}}")])?;
-        let spec = format!("+{sha}:refs/heads/{branch}");
-        git(&["push", "-q", to_url, &spec])
+        push_with("git", from_url, reference, sha, to_url, branch)
     }
+}
+
+fn push_with(
+    program: &str,
+    from_url: &str,
+    reference: &str,
+    sha: &str,
+    to_url: &str,
+    branch: &str,
+) -> Result<(), ForgeError> {
+    let dir = tempfile::tempdir().map_err(|e| ForgeError::Unavailable(e.to_string()))?;
+    let (from_url, from_header) = split_credential(from_url);
+    let (to_url, to_header) = split_credential(to_url);
+    let git = |args: &[&str], url: &str, header: &Option<String>| -> Result<(), ForgeError> {
+        let mut command = Command::new(program);
+        if let Some(header) = header {
+            // after whatever configuration the caller's environment already carries
+            let n: usize = std::env::var("GIT_CONFIG_COUNT")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(0);
+            command
+                .env("GIT_CONFIG_COUNT", (n + 1).to_string())
+                .env(
+                    format!("GIT_CONFIG_KEY_{n}"),
+                    format!("http.{url}.extraHeader"),
+                )
+                .env(format!("GIT_CONFIG_VALUE_{n}"), header);
+        }
+        let out = command
+            .arg("-C")
+            .arg(dir.path())
+            .args(args)
+            .env("GIT_TERMINAL_PROMPT", "0")
+            .output()
+            .map_err(|e| ForgeError::Unavailable(e.to_string()))?;
+        if out.status.success() {
+            Ok(())
+        } else {
+            // The text never carries a URL: it may name a private repository.
+            Err(ForgeError::Unavailable(format!(
+                "git {} failed",
+                args.first().copied().unwrap_or("")
+            )))
+        }
+    };
+    git(&["init", "-q", "--bare"], "", &None)?;
+    let fetched = format!("+{reference}:refs/cforge/fetched");
+    git(
+        &["fetch", "-q", "--no-tags", &from_url, &fetched],
+        &from_url,
+        &from_header,
+    )?;
+    // The ref may have moved since the event: the relay pushes exactly the commit it was told about, or nothing.
+    git(&["cat-file", "-e", &format!("{sha}^{{commit}}")], "", &None)?;
+    let spec = format!("+{sha}:refs/heads/{branch}");
+    git(&["push", "-q", &to_url, &spec], &to_url, &to_header)
 }
 
 /// What a pass did for one copy.
@@ -417,5 +469,47 @@ impl Heads {
             .ok_or_else(|| outage(copy.forge))?;
         host.delete_branch(&site, &branch)?;
         Ok(action)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    #[test]
+    fn a_credential_goes_to_git_in_its_environment_never_in_an_argument() {
+        let dir = tempfile::tempdir().unwrap();
+        let (args, env) = (dir.path().join("args"), dir.path().join("env"));
+        let stub = dir.path().join("git");
+        std::fs::write(
+            &stub,
+            format!(
+                "#!/bin/sh\necho \"$*\" >> {}\nenv | grep ^GIT_CONFIG >> {}\nexit 0\n",
+                args.display(),
+                env.display()
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&stub, std::fs::Permissions::from_mode(0o755)).unwrap();
+        push_with(
+            stub.to_str().unwrap(),
+            "https://x:secret-from@one.example/o/r.git",
+            "refs/pull/1/head",
+            &"a".repeat(40),
+            "https://oauth2:secret-to@two.example/o/r.git",
+            "b",
+        )
+        .unwrap();
+        let args = std::fs::read_to_string(args).unwrap();
+        assert!(!args.contains("secret"), "{args}");
+        assert!(args.contains("https://one.example/o/r.git"), "{args}");
+        let env = std::fs::read_to_string(env).unwrap();
+        assert!(
+            env.contains("=http.https://two.example/o/r.git.extraHeader"),
+            "{env}"
+        );
+        // base64 of "x:secret-from"
+        assert!(env.contains("Basic eDpzZWNyZXQtZnJvbQ=="), "{env}");
     }
 }
