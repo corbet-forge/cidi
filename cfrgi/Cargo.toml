@@ -7,7 +7,7 @@ description = "Issue relay of cfrg: issues, comments and contributions kept in s
 repository.workspace = true
 
 [dependencies]
-base64 = "0.22"
+base64 = "0.23"
 cfrgl.workspace = true
 cfrgf.workspace = true
 cfrgg.workspace = true
